@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>플라스크 서버</title>
+    </head>
+    <body>
+        <h3>{{title}}</h3>
+        <hr>
+        <p style="color:red; background-color:yellow;">
+            {{content}}
+        </p>
+        <img src="{{ url_for('static', filename='images/test.png') }}" alt="샘플 이미지">
+    </body>
+</html>

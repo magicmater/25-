@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>간단 계산기</title>
+    </head>
+    <body>
+        {{data}}
+        <form method="get" action="/cal">
+            <input type="text" name="x" value ="{{data.numA}}"> <br>
+            <select name="op">
+                <option value="+"{{'selected' if data.op =='+' else ""}}>+</option>
+                <option value="-"{{'selected' if data.op =='-' else ""}}>-</option>
+                <option value="*"{{'selected' if data.op =='*' else ""}}>*</option>
+                <option value="/"{{'selected' if data.op =='/' else ""}}>/</option>
+            </select><br>
+            <input type="text" name="y" value ="{{data.numB}}"><br>
+            <input type="submit" value="="><br>
+            <input type="text" name="result" value ="{{data.result}}" readonly>
+        </form>
+    </body>
+</html>
+
+
+{#method="get:"                     : get 방식으로 요청             #}
+{#action="cal"                      : 요청할 주소                   #}
+{#<input type="text" name="x"       : x이름으로 전달                #} 
+{# <select name="op">               : op 이름으로                  #}
+{# <option value="+">+</option>     : 선택된 option의 값을 전달      #}
+{#<input type="text" name="y">      : y이름으로 전달                #}
+{#<input type="submit" name="=">    : form에 작성된 값을 전달        #}

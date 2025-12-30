@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>순수 JS를 이용한 비동기 요청</title>
+    </head>
+    <body>
+        <button type="button" onclick="DoCall();">xhr 요청</button>
+        <button type="button" onclick="DoFetch();">fetch 요청</button>
+    </body>
+    <script>
+     
+
+        function DoCall(){
+            console.log('DoCall() called')
+            //"DoCall 함수가 실행되면, 먼저 콘솔에 호출되었다고 찍는다."
+            
+            const xhr = new XMLHttpRequest();
+            // 서버와 통신하기 위한 XMLHttpRequest 객체를 새로 만든다
+            const url = './data'
+            // 요청을 보낼 주소는 현재 위치에서 'data' 파일이다
+            
+            // 요청을 초기화
+            // xhr.open(method, url, 비동기여부)
+            xhr.open('GET', url, true)
+            //xhr을 GET 방식, 이 주소로, 비동기(true)로 초기 설정한다
+
+            // 요청 상태가 변할때 호출할 함수를 설정
+            xhr.onreadystatechange = function() {
+                //xhr의 상태가 변경될 때마다 실행될 함수를 지정한다
+                if(xhr.status == 200){
+                    //응답 코드가 200이면, 즉 성공이면
+                    const responseData = xhr.responseText
+                    console.log(responseData)
+//서버에서 받은 텍스트 데이터를 responseData에 담고, 그걸 콘솔에 출력한다    
+                }else{
+                    console.log('xhr 요청이 실패했습니다')
+                }
+            }
+            // 요청을 url로 전송
+            xhr.send();
+            //준비된 요청을 실제로 서버에 보낸다
+        }
+        function DoFetch(){ //버튼 누르면 실행될 함수 하나 만든다
+            console.log('DoFetch() called')
+        //Fetch 요청 함수를 실행하면 먼저 호출되었다고 찍는다.
+
+            // 데이터를 가져올 API 주소
+			const url = './data';
+            // 요청
+            fetch(url).then(response => {
+//fetch로 url에 요청을 보내고, 서버에서 응답을 받으면 then으로 넘어온다
+//then은 비동기 작업이 성공하면 그 다음에 할 일을 정하는 함수
+//fetch(url)  :  바로 응답값은 못 주고 “조만간 줄게(Promise)”만 준다
+//이때 then은 응답 준비되면 이 함수를 실행
+                if(!response.ok){
+                    throw new Error('네트워크 응답이 올바르지 않습니다.');
+                }
+                //만약 응답 상태가 정상이 아니면 에러를 발생시킨다
+                return response.text()
+            //응답 본문을 텍스트 형태로 변환해서 다음 then으로 넘긴다 
+            }).then( data => {
+                console.log('가져온 데이터:', data);
+    //변환된 데이터를 받아서 콘솔에 '가져온 데이터:' 라는 문구와 함께 출력한다                
+            }).catch(error => {
+                console.error('Fetch 작업에 문제가 발생했습니다:', error); 
+            })
+    //요청 중 오류가 생기면 catch로 잡아서 에러 내용을 출력한다        
+        }
+    </script>
+</html>

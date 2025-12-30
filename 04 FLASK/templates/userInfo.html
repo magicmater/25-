@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>회원 정보 조회 페이지</title>
+    </head>
+    <body>
+        <p>회원 번호 : {{idx}}</p>
+        <p>회원 성명 : {{userName}}</p>
+        <p>회원 등급 : {{userLevel}}</p>
+        <p>가입 일자 : {{joinDate}}</p>
+        <p>탈퇴 여부 : {{isRetire}}</p>
+        {# if 조건문 사용 방법 #}
+        {% if isRetire == True %}
+            {# if 블럭 #}
+            <p>탈퇴 일자 : {{retireDate}}</p>
+        {% elif isRetire == False %}
+            {# elif 블럭 #}
+            <p>탈퇴한 회원이 아닙니다</p>
+        {% else %}
+            {# else 블럭 #}
+            <p>데이터 오류</p>
+        {% endif %}
+        <hr>
+        <p>회원 번호 : {{idx}}</p>
+        <p>회원 성명 : 
+            {{ "[관리자] " if userLevel == "admin" else "" }}
+            {{userName}}</p>
+        <p>회원 등급 : {{userLevel}}</p>
+        <p>회원 등급 : {{ "관리자" if userLevel == "admin" else "일반유저" }}</p>
+        <p>가입 일자 : {{joinDate}}</p>
+        {% if isRetire %}
+            <p>탈퇴 일자 : {{retireDate}}</p>
+            <button>복구하기</button>
+        {% else %}
+            <button>블럭하기</button>
+        {% endif %}
+    </body>
+</html>

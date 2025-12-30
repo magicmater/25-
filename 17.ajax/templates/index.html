@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>js의 비동기 호출 실습</title>
+    </head>
+    <body>
+        내용 없음
+    </body>
+    <script>
+        //A()는 1초 후에 값을 계산해서(return) 주려고 함
+        // 하지만 자바스크립트는 기다리지 않고 바로 B()를 실행해버림
+        // 그래서 result는 비어있음(undefined 같은 상태)
+        // 그래서 “콜백” 개념이 
+        //콜백(callback) :“A 작업이 끝나면 불러달라고 넘겨주는 함수”
+        
+        function getTime() {
+            now = new Date()
+            console.log( "time : " + now.getMinutes() + " : " + now.getSeconds() + " : " + now.getMilliseconds() )
+        }
+        function A(x_data) {
+            //A라는 함수를 선언하고, 내부에 매개변수 x_data를 받는다.”
+
+            // 전역변수 x_data의 값이 변동 될 수 있기때문에
+            // 매개변수로 전달 받아서, 복사 사용 해야 안전합니다
+            console.log("함수 A가 호출되었습니다")
+            getTime()
+            console.log("A() / x_data : ", x_data)
+            setTimeout(()=>{
+    //setTimeout() :“지금 바로 실행하지 말고 n초 뒤에 실행시켜라”
+    //()=>{ ... } :화살표 함수(arrow function)
+            //setTimeout 안에 들어가는 콜백 함수이며,
+            //이 함수 안에 적힌 내용은 setTimeout이 호출되면 
+            // 1초 뒤에 실행됩니다.
+                console.log("1초가 경과되었습니다")
+//지금은 실행하지 말고, 1초 기다렸다가 1초가 경과되었습니다 를 콘솔에 출력하라
+
+                getTime()
+                //“1초 뒤에 현재 시간을 찍는 getTime() 함수를 실행해라.”
+                console.log("A() / x_data : ", x_data)
+                //1초 뒤에 A 함수에 전달된 x_data 값을 콘솔에 보여줘라.”
+                result = x_data * 2
+                //1초 뒤에 x_data를 2배로 계산해서 result 변수에 넣어라.”
+                return result
+                //“이 콜백 함수 내부에서 result 값을 반환해라.
+                //(단, 이 값은 A() 함수로 돌아가지 않는다!)
+                //A()는 undefined를 반환한다
+                
+                //  setTimeout 안의 return은 A()의 return이 아니다
+                //A() 함수가 return 값을 돌려주는 것이 아니다.
+                //setTimeout 안에서만 돌아가는 return이다.
+                //setTimeout은 “나중에 실행되는 별도 함수”라
+                // A() 함수는 이미 끝나버렸기 때문이다.
+
+            <!--x_data = 1
+A(1) 실행
+setTimeout 예약 (1초 뒤)
+A() 종료 → return 없음 → undefined
+result = undefined
+B(result) 실행 시도 시 → B(undefined)
+
+1초 후
+
+setTimeout 내부 실행 시작
+result = x_data * 2 = 2
+return result  // 2 반환
+
+하지만 이 return 2는…
+
+✔ setTimeout 내부에서만 존재
+✔ A()로는 절대로 전달되지 않음
+✔ result 변수 외부에는 영향 없음(result 변수는 여전히 undefined)
+즉:
+setTimeout 내부 result = 2
+A() 밖에서의 result = undefined
+
+return 과 return result 의 차이
+✔ return
+“아무 값도 없이 함수 종료”
+즉 undefined를 반환
+
+✔ return result
+“result에 들어있는 값을 반환”
+즉 result 안의 실제 값(여기서는 2)을 반환
+형님 코드 안에서 어차피 setTimeout 내부 return은 A()에게 전달되지 않는다.
+그래서 return, return result 둘 다 A() 입장에서는 차이가 없다.
+A()는 둘 다 무조건 undefined를 돌려받는다.
+
+그럼 왜 return만 쓰지 않고 return result라고 쓸까?
+setTimeout 내부의 return result는
+👉 “반환하려는 의도가 있었지만 실패한 코드”
+👉 즉, 잘못 설계된 구조임을 보여주는 흔적\
+사람은 이렇게 읽습니다:
+
+“A()라는 함수는 원래 계산된 result(2)를 반환하려고 했구나.”
+
+즉,
+의도는 result 값을 리턴하는 함수였다는 걸 알 수 있음.
+다만 setTimeout이라는 비동기 함수 안에 넣는 바람에
+그 의도가 실패한 것.
+
+            }, 1000) //  위 내용을 1초(1000ms) 뒤에 실행하라.”
+        }
+        function B(input_data) {
+            console.log("함수 B가 호출되었습니다")
+            getTime()
+            console.log("B() / x_data : ", x_data)
+            console.log("B() / input_data : ", input_data)
+            x_data += 1
+            console.log("x_data의 값을 변경했습니다")
+        }
+        //“B 함수가 실행되었다고 찍어라.”
+        // “현재 시간 찍어라.”
+        // “B 함수 내부에서 전역 x_data 값 출력해라.”
+        // “그리고 B에 전달된 input_data도 출력해라.”
+        // “전역 변수 x_data에 1을 더하고 업데이트했다고 출력해라.”
+
+
+        x_data = 1
+        result = A(x_data)
+        // A()가 1초 후에 return을 하기때문에
+        // result에는 어떤 객체/리터럴이 할당되어있지 않음
+        //“A를 호출하고, 그 반환값을 result에 넣으려고 한다.
+        //하지만 A는 비동기(setTimeout) 때문에 실제 return을 하지 않는다.
+        //그래서 result는 undefined같은 ‘비어있는 값’이 된다.”
+        B(result)
+        // A()가 실행을 완료하는것을 기다렸다가 B()를 호출해야 함
+        //하지만 result에는 아무 값도 없다. A가 끝나기 전에 B가 실행된다.
+        // A()에게 B()를 전달하여, 작업 진행중에 호출하도록 함 -> 콜백
+        // A(함수이름)
+    </script>
+</html>

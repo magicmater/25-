@@ -1,0 +1,81 @@
+<!--이 코드는 웹페이지가 다 로드되면 브라우저의 GPS 기능을 사용해서 
+현재 위치를 가져오는 구조입니다. 브라우저가 Geolocation API를 지원하면
+getCurrentPosition()을 호출해서 위도와 경도를 얻고, 
+그 값을 화면에 표시합니다. 만약 위치 정보를 받아오는데 실패하거나 
+기능을 지원하지 않는 브라우저라면, 그에 맞는 메시지를 대신 출력하는 방식으로
+처리하고 있습니다. 
+전체적으로 “페이지 로드 → GPS 가능 여부 체크 → 위치 요청 → 성공/실패 처리”
+흐름으로 이해하시면 됩니다.                     -->
+
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>현재 위치 가져오기</title>
+    </head>
+    <body>
+        <div class="msgbox"></div>
+        <!--위치 정보를 화면에 보여줄 박스.-->
+    </body>
+    <script>
+        window.onload = function(){
+        //HTML 문서를 전부 읽고 난 뒤에 안의 코드를 실행함.
+            box = document.querySelector(".msgbox");
+            //.msgbox 클래스를 가진 div를 찾아 box 변수에 저장.
+            //→ 화면에 글을 적을 DOM 객체 확보.
+//document :
+//  브라우저가 현재 열어 놓은 웹 문서를 의미.  "현재 HTML 페이지 전체에서"
+//  JS에서 HTML 태그를 찾을 때 항상 document부터 시작함.
+//querySelector("선택자") :
+//  CSS 선택자 문법으로 요소 1개를 찾아오는 함수.
+//  "msgbox 라는 클래스를 가진 요소 하나를 찾아라"
+            
+            if (navigator.geolocation) {
+            //“브라우저가 위치 정보 기능을 지원하니?”
+
+//navigator :브라우저 자체의 기능을 알려주는 내장 객체 
+        //:사용자의 위치 정보, 언어설정, 쿠키 허용 여부 등을 확인할 수 있음
+//  사용자의 브라우저가 위치 정보 API를 제공하는지 체크.
+//navigator.geolocation : 브라우저의 GPS / 위치 정보 기능.
+
+                navigator.geolocation.getCurrentPosition(
+                //그럼 지금 사용자 위치 좀 가져와 봐라
+// getCurrentPosition(success, error)                    
+        //사용자의 실제 위치를 요청하는 함수.
+        //success 콜백: 위치 가져오기 성공 시 실행
+        //error 콜백: 위치 가져오기 실패 시 실행
+                    (position) => {         //성공 콜백
+                    //         =>  :이 매개변수를 이렇게 처리해라
+//position이라는 값을 받아서 중괄호 안의 코드를 실행하는 하나의 함수다                        
+                        //브라우저가 위치 가져오기에 성공했을 때 실행됨.
+                        const latitude = position.coords.latitude;
+                //position 안에 들어 있는 위도 값을 latitude 변수에 넣어라.
+                        const longitude = position.coords.longitude;
+                //“position 안의 경도 값을 longitude 변수에 넣어라.”
+    //position.coords.latitude / longitude:
+        //위치 정보 객체에서 위도(latitude), 경도(longitude) 값을 제공.
+                        console.log("위도: " + latitude + ", 경도: " + longitude);
+                        //콘솔에 위도와 경도를 출력해라.”
+                        box.innerHTML = "위도: " + latitude + ", 경도: " + longitude;
+                        //“웹 화면의 box 영역에 위도, 경도를 표시해라.”
+                    },
+    //box.innerHTML:
+        //지정한 요소(box) 안의 HTML 내용을 JS로 변경하는 기능.
+                    (error) => {   //실패 콜백
+                        //GPS 요청이 거부, 타임아웃, 오류 등이 있을 때 실행됨.
+                    console.error("위치 정보를 가져오는데 실패했습니다: ", error);
+                //왜 실패했는지 콘솔에 에러 출력해라.”    
+                //console.log() : 일반 메시지
+                //console.warn() : 경고 메시지
+                //console.error() : 에러 메시지
+                //console.error(메시지, 값)
+                }
+                )
+            }else { //“만약 geolocation 기능 자체가 없다면”
+                box.innerHTML = 'Geolocation API를 지원하지 않는 브라우저입니다'
+            //브라우저가 위치 정보를 지원하지 않는다는 안내 문구를 화면에 보여줘라.
+            }
+        }
+    </script>
+</html>
+

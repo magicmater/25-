@@ -1,0 +1,53 @@
+22.git/
+15.DL/설치/py-hanspell-master/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Env / secrets
+.env
+*.env
+
+# Data / outputs / uploads / logs
+data/
+output/
+outputs/
+logs/
+upload/
+uploads/
+*.log
+
+# Large binaries
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+*.exe
+*.msi
+*.pdf
+*.pptx
+*.xlsx
+*.xls
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+
+# ML artifacts
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.ckpt
+*.weights
+*.model
+*.tflite
+
+# OS
+Thumbs.db
+.DS_Store

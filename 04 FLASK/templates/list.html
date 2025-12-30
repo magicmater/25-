@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>게시글 목록</title>
+    </head>
+    <body>
+        <table border="1" width="500px" align="center">
+            <tr>
+                <th>글번호</th><th>제목</th><th>작성자</th><th>작성일</th>
+            </tr>
+            {% for data in datas %}
+                <tr>
+                {#  Jinja2 : 딕셔너리이름.키이름 -> 값 호출 가능 #}
+                    <td>{{data.idx}}</td>
+                    <td>
+                        <a href="/view?idx={{data.idx}}">{{data.title}}</a>
+                    </td>
+                    <td>{{data.author}}</td><td>{{data.wDate}}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>

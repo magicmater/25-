@@ -1,0 +1,18 @@
+numpy - Python을 사용한 과학 컴퓨팅을 위한 기본 패키지
+    - https://numpy.org/
+
+    빠른 배열 계산
+        - c로 작성된 알고리즘을 통해 일반 파이썬 리스트보다 빠른 연산
+    다차원 배열 객체
+        - 효율적인 다차원 데이터 처리 지원
+    브로드캐스팅
+        - 다양한 크기의 배열 간 연산 지원
+    행렬 연산
+        - 선형대수학 기능 내장
+    통계 함수
+        - 기본적인 통계 계산 기능 제공
+설치 명령
+pip install numpy
+채널 추가 / 설치
+conda config --add channels conda-forge
+conda install numpy

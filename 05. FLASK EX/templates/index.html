@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>가위바위보 게임</title>
+        <!-- static 폴더의 정적 요소 -->
+        <!-- <link rel="stylesheet" href="/static/style.css"> -->
+        <!-- jinja2문법으로 static 요소의 url을 가져오는 함수 -->
+        <link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+    </head>
+    <body>
+        <div class="container">
+            <h1>가위 바위 보 게임</h1>
+            <div class="game">
+                <div class="player">
+                    <p>유저</p> <div id="myChoice">?</div>
+                </div>
+                <div class="player">
+                    <p>컴퓨터</p> <div id="comChoice">?</div>
+                </div>
+            </div>
+            <div id="result"> 게임을 시작하세요!! </div>
+            <button id="startBTN">게임 시작</button>
+        </div>
+        <script src="/static/script.js"></script>
+    </body>
+</html>

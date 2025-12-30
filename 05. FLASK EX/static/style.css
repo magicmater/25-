@@ -1,0 +1,73 @@
+/* 기본 설정 */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: silver;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* 게임 박스 */
+.container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 10px 20px 20px gray;
+}
+
+/* 제목 */
+h1 {
+    color: #333;
+    margin-bottom: 30px;
+}
+
+/* 게임 영역 */
+.game {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+}
+
+/* 플레이어 영역 */
+.player p {
+    font-size: 18px;
+    margin: 0 0 15px 0;
+    color: #666;
+}
+
+/* 선택 표시 */
+#myChoice, #comChoice {
+    font-size: 80px;
+    margin: 20px 0;
+}
+
+/* 결과 표시 */
+#result {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 30px 0;
+    height: 30px;
+}
+
+/* 승부 결과 색상 */
+.win { color: green; }
+.lose { color: red; }
+.draw { color: gray; }
+
+/* 버튼 */
+#startBTN {
+    font-size: 18px;
+    padding: 15px 30px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#startBTN:hover {
+    background-color: #0056b3;
+}

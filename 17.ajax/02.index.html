@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>js의 비동기 호출 실습</title>
+    </head>
+    <body>
+        내용 없음
+    </body>
+    <script>
+        function getTime() {
+            now = new Date()
+            console.log( "time : " + now.getMinutes() + " : " + now.getSeconds() + " : " + now.getMilliseconds() )
+        }
+        function A(x_data) {
+            // 전역변수 x_data의 값이 변동 될 수 있기때문에
+            // 매개변수로 전달 받아서, 복사 사용 해야 안전합니다
+            console.log("함수 A가 호출되었습니다")
+            getTime()
+            console.log("A() / x_data : ", x_data)
+            setTimeout(()=>{
+                console.log("1초가 경과되었습니다")
+                getTime()
+                console.log("A() / x_data : ", x_data)
+                result = x_data * 2
+                return result
+            }, 1000)
+        }
+        function B(input_data) {
+            console.log("함수 B가 호출되었습니다")
+            getTime()
+            console.log("B() / x_data : ", x_data)
+            console.log("B() / input_data : ", input_data)
+            x_data += 1
+            console.log("x_data의 값을 변경했습니다")
+        }
+        x_data = 1
+        result = A(x_data)
+        // A()가 1초 후에 return을 하기때문에
+        // result에는 어떤 객체/리터럴이 할당되어있지 않음
+        B(result)
+        // A()가 실행을 완료하는것을 기다렸다가 B()를 호출해야 함
+        // A()에게 B()를 전달하여, 작업 진행중에 호출하도록 함 -> 콜백
+        // A(함수이름)
+    </script>
+</html>

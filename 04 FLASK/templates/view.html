@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>게시글 조회</title>
+    </head>
+    <body>
+        <table border="1" width="500px" align="center">
+            {%for key,value in data.items() %}
+                <tr>
+                    <td>{{key}}</td>
+                    <td>{{value}}</td>
+                </tr>
+            {%endfor%}
+            <tr>
+                <td colspan="2" align="right">
+                    <a href="/">
+                        <button>목록으로</button>
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>jquery를 이용한 ajax 요청시 json을 반환하는 api</title>
+        <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    </head>
+    <body>
+        <button type="button" onclick="DoCall();">json 요청</button>
+    </body>
+    <script>
+        function DoCall(){
+            alert('함수가 호출되었습니다')
+            // './data/json' 에 ajax 요청
+            // json을 응답하는지 확인
+            $.ajax({
+                url : './datas/json',
+                type : 'get',
+                datatype : 'json',
+                success : function(res){
+                    // datatype : 'json' 지정
+                    // 서버가 응답시
+                    // 'application/json; charset=utf-8'
+                    // 자동으로 js 객체로 파싱됩니다
+                    console.log(res)
+                    // js 오브젝트
+                    // 키로 값 꺼내기
+                    console.log(res.idx)
+                    console.log(res.name)
+                    console.log(res.age)
+                },
+                error : function(res){
+                    console.log(res)
+                },
+                complete : function(){
+                    console.log('통신이 완료되었습니다')
+                }
+            });
+        }
+    </script>
+</html>

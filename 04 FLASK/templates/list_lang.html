@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <title>리스트로 넘어온 데이터 활용하기</title>
+    </head>
+    <body>
+        {{data}}
+        <ul>
+            <li>{{data[0]}}</li>
+            <li>{{data[1]}}</li>
+            <li>{{data[2]}}</li>
+            <li>{{data[3]}}</li>
+            <li>{{data[4]}}</li>
+            
+            {# jinja2의 반복문 #}
+            {% for item in data %}
+                {# for문의 블럭 #}
+                <li>{{item}}</li>
+            {% endfor %}
+
+
+        </ul>
+    </body>
+</html>
