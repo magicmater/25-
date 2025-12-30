@@ -51,3 +51,27 @@ uploads/
 # OS
 Thumbs.db
 .DS_Store
+
+# datasets / big files
+*.csv
+*.xlsx
+*.xls
+*.pdf
+*.zip
+*.tar.gz
+
+# common data folders
+10.WEB/DATA/
+10.WEB/Naver_blog_crawl/DATA/
+10.WEB/Naver_blog_crawl/datas.csv
+10.WEB/datas.csv
+
+# cache / outputs
+__pycache__/
+*.pyc
+Thumbs.db
+
+# uploads
+upload/
+uploads/
+10.WEB/
